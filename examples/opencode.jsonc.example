@@ -1,0 +1,18 @@
+{
+  // opencode.jsonc —— 只保留与本插件相关的部分。
+  // 绝不要把你自己的 apiKey、私有代理域名、个人绝对路径发布出去。
+
+  "$schema": "https://opencode.ai/config.json",
+
+  "plugins": [
+    // 本插件：Node 上运行 opencode-agy 所需的 Bun 兼容层。
+    // 把 <REPO> 换成你 clone 下来的目录；OpenChamber 需要 file:// 形式的绝对路径。
+    "file:///REPO/opencode-agy-node/",
+
+    // 或者，如果本插件发布到 npm：
+    // "opencode-agy-node"
+
+    // 不要同时再加 "opencode-with-agy"：那是另一个基于 ACP 的项目
+    // （ilyhalight/opencode-with-agy），两个都装会争同一个 `agy` 工具名。
+  ]
+}

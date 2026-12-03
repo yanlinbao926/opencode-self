@@ -1,0 +1,39 @@
+{
+  "name": "opencode-agy-node",
+  "version": "0.1.0",
+  "private": false,
+  "description": "Run the opencode-agy plugin on Node (OpenChamber / opencode CLI) through a small Bun compatibility layer.",
+  "type": "module",
+  "exports": {
+    ".": "./index.mjs"
+  },
+  "files": [
+    "index.mjs",
+    "bun-polyfill.mjs",
+    "agents",
+    "docs",
+    "examples"
+  ],
+  "engines": {
+    "node": ">=20.6"
+  },
+  "scripts": {
+    "smoke": "node scripts/smoke.mjs",
+    "smoke:offline": "node scripts/smoke.mjs --offline"
+  },
+  "dependencies": {
+    "opencode-agy": "0.17.0"
+  },
+  "opencode": {
+    "plugin": true
+  },
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "openchamber",
+    "antigravity",
+    "agy",
+    "gemini"
+  ],
+  "license": "MIT"
+}
