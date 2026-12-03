@@ -12,7 +12,8 @@
     // 或者，如果本插件发布到 npm：
     // "opencode-agy-node"
 
-    // 不要同时再加 "opencode-with-agy"：那是另一个基于 ACP 的项目
-    // （ilyhalight/opencode-with-agy），两个都装会争同一个 `agy` 工具名。
+    // "opencode-with-agy"（ilyhalight，ACP 版，注册模型 provider `agy`，非本插件）
+    // 不冲突，但不建议两条路同时用：两个都 spawn 同一个 agy、共享配额和会话存储，
+    // 权限语义也不同（opencode-with-agy 默认 permission=allow）。
   ]
 }

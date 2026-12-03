@@ -49,9 +49,17 @@ macOS/Linux：`./scripts/install.sh`
 
 把 `agents/agy.md` 复制到 `~/.config/opencode/agents/agy.md`（install 脚本会做）。安装脚本不会碰你现有的配置和密钥。
 
-### 5. 不要同时装 `opencode-with-agy`
+### 5. `opencode-with-agy` 是另一回事，但不建议两条路同时用
 
-[ilyhalight/opencode-with-agy](https://github.com/ilyhalight/opencode-with-agy) 是**另一个**基于 ACP 的项目，不是本插件。两个都装会争同一个 `agy` 工具名。本插件走的是 `opencode-agy` 的“直连 agy CLI 的 headless 子进程”路线。
+[ilyhalight/opencode-with-agy](https://github.com/ilyhalight/opencode-with-agy) 是**另一个**项目，不是本插件。先纠正一条常见误解：**它不注册 `agy` 工具**。它注册的是**模型 provider `agy`**（`agy/<model>`），把 Antigravity 接成你的 OpenCode 会话所用的模型；与 agy 通信走 **ACP**（`agy acp --disable-telemetry`，JSON-RPC 长连接）；要求 **OpenCode v2**；不需要本插件的 Bun polyfill。
+
+本插件走的是 `opencode-agy` 的“直连 agy CLI 的 headless 子进程”路线：注册 **`agy` tool**（主 agent 外包子任务）+ 一个用户命令 `agy`，每次冷启动 `agy`，不用 ACP。
+
+**没有同名冲突**——tool `agy`、command `agy`、provider `agy` 是三个不同命名空间，两个都装不会互相覆盖。但不建议两条路同时用，因为：
+
+- 两个都 spawn 同一个 `agy` 二进制，共享同一账号配额和 agy 会话存储。
+- 权限语义不同：`opencode-with-agy` 的 `permission` **默认 `allow`**，会自动批准 agy 的 permission request；本插件只传 `sandbox` / `yolo`。要分别核对谁能放行什么。
+- 语义不同：`agy` tool = “给我一个结果”，`agy/xxx` provider = “用 agy 跑我这轮对话”。本项目明确不引入 ACP，因为要的是可观测的同步子进程。
 
 ## 验证
 
