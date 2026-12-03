@@ -6,21 +6,20 @@ it wraps.
 
 ## opencode-agy
 
-Dependency opencode-agy (pinned to 0.17.0) is MIT licensed.
+Dependency `opencode-agy` (pinned to 0.17.0) is MIT licensed.
 
 Copyright (c) 2026 chigarow
 Repository: https://github.com/chigarow/antigravity-for-opencode
-License text shipped in 
-ode_modules/opencode-agy/LICENSE.
+License text shipped in `node_modules/opencode-agy/LICENSE`.
 
-## Antigravity CLI (gy)
+## Antigravity CLI (`agy`)
 
-The gy binary is a separate, proprietary product. It is NOT redistributed
+The `agy` binary is a separate, proprietary product. It is NOT redistributed
 here. Users must install it themselves and accept its own license and terms of
-service. Nothing in this repository grants any rights to gy or to any model
+service. Nothing in this repository grants any rights to `agy` or to any model
 accessed through it.
 
 ## Agent-definition template
 
-gents/agy.md in this repository is derived from the author's own
+`agents/agy.md` in this repository is derived from the author's own
 configuration and is released under the MIT license in LICENSE.
